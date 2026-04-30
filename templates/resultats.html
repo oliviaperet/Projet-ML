@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Résultats ML</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 { color: #e1306c; }
+        table {
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        th {
+            background-color: #e1306c;
+            color: white;
+            padding: 15px 30px;
+        }
+        td {
+            padding: 12px 30px;
+            border-bottom: 1px solid #ddd;
+            color: #333;
+        }
+        .meilleur {
+            background-color: #fff0f5;
+            font-weight: bold;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #e1306c;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        .btn:hover { background-color: #c1175a; }
+    </style>
+</head>
+<body>
+    <h1>📊 Comparaison des modèles ML</h1>
+    <p>Les 3 modèles ont été entraînés sur le même dataset Instagram.</p>
+
+    <table>
+        <tr>
+            <th>Modèle</th>
+            <th>Accuracy</th>
+        </tr>
+        {% for modele, score in scores.items() %}
+        <tr {% if score == scores|max %}class="meilleur"{% endif %}>
+            <td>{{ modele }}</td>
+            <td>{{ "%.1f"|format(score * 100) }}%</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p>🏆 Meilleur modèle : <strong>SVM (92.9%)</strong></p>
+
+    <a href="/" class="btn">← Retour à l'accueil</a>
+    <a href="/prediction" class="btn">🤖 Tester un profil</a>
+</body>
+</html>
